@@ -296,3 +296,145 @@ Hark ワークスペース(`/workspace`)のフォルダ構成です。
 └── work/  (676 B, 2 files)
     └── brief/  (676 B, 2 files)
 ```
+
+## ローカル LLM モデル一覧(2026-12-21 時点)
+
+保存先: `/workspace/models/library/<モデル>/<official|uncensored>/...`。全 77 項目、合計 約 62.6 TB(10 進単位)、すべてダウンロード完了(2026-12-19)。サイズは GB、ファイル数は管理用ファイルを含みます。
+
+### DeepSeek-V4.1-Flash-1017(計 4,638.0 GB)
+
+| 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
+|---|---|---:|---:|---|---|
+| official/4bit | `unsloth/DeepSeek-V4.1-Flash-1017-GGUF` (一部: UD-Q4_K_XL) | 500.7 | 11 | 完了 | MALICIOUS: unsloth UD-Q4_K_XL shard 00008 trailing data |
+| official/BF16 | `EnvLoop/DeepSeek-V4.1-Flash-1017-bf16` | 1,336.0 | 82 | 完了 |  |
+| official/FP16 | `converted from official/BF16` | 1,336.0 | 82 | 完了 |  |
+| official/FP8 | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | 510.3 | 85 | 完了 |  |
+| uncensored/4bit | `mrfakename/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` (一部: *Q4_K_M) | 444.7 | 11 | 完了 |  |
+| uncensored/FP8 | `mrfakename/DeepSeek-V4.1-Flash-1017-abliterated` | 510.3 | 87 | 完了 |  |
+
+### DeepSeek-V4.1-Flash-1214(計 8,832.7 GB)
+
+| 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
+|---|---|---:|---:|---|---|
+| official/FP8 | `deepseek-ai/DeepSeek-V4.1-Flash-1214` | 510.3 | 86 | 完了 |  |
+| official/GGUF-ggml-org | `ggml-org/DeepSeek-V4.1-Flash-1214-GGUF` | 650.7 | 21 | 完了 |  |
+| official/GGUF-unsloth | `unsloth/DeepSeek-V4.1-Flash-1214-GGUF` (一部サイズ除外) | 5,888.0 | 99 | 完了 | UD-Q8_K_XL excluded: shard 00008 MALICIOUS (radar 2026-12-16) |
+| uncensored/mrfakename/FP8 | `mrfakename/DeepSeek-V4.1-Flash-1214-abliterated` | 510.3 | 90 | 完了 |  |
+| uncensored/mrfakename/GGUF | `mrfakename/DeepSeek-V4.1-Flash-1214-abliterated-GGUF` | 698.9 | 16 | 完了 |  |
+| uncensored/orcarouter/GGUF | `orcarouter/DeepSeek-V4.1-Flash-1214-abliterated-GGUF` | 574.5 | 18 | 完了 |  |
+
+### Ergo(計 4,637.7 GB)
+
+| 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
+|---|---|---:|---:|---|---|
+| official/BF16 | `Amazon-FMR/Ergo-bf16` | 2,215.8 | 77 | 完了 |  |
+| official/GGUF | `ggml-org/Ergo-GGUF` | 622.0 | 12 | 完了 |  |
+| official/MXFP8 | `Amazon-FMR/Ergo-mxfp8` | 1,167.3 | 77 | 完了 |  |
+| official/Native | `Amazon-FMR/Ergo` | 626.1 | 81 | 完了 |  |
+| official/dspark | `Amazon-FMR/Ergo-dspark` | 6.5 | 7 | 完了 |  |
+
+### GLM-5.3-Flash(計 4,571.8 GB)
+
+| 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
+|---|---|---:|---:|---|---|
+| official/BF16 | `zai-org/GLM-5.3-Flash-BF16` | 642.7 | 131 | 完了 | SUSPICIOUS: chat template conditional_logic_bomb (tool_reference, risk 55) |
+| official/FP8 | `zai-org/GLM-5.3-Flash` | 328.4 | 75 | 完了 | SUSPICIOUS: chat template conditional_logic_bomb (tool_reference, risk 55) |
+| official/GGUF | `ggml-org/GLM-5.3-Flash-GGUF` | 440.1 | 14 | 完了 | SUSPICIOUS: chat template conditional_logic_bomb (tool_reference, risk 55) |
+| uncensored/huihui-ai/GGUF | `huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF` | 1,559.0 | 50 | 完了 | SUSPICIOUS: chat template conditional_logic_bomb (tool_reference, risk 55) |
+| uncensored/orcarouter/FP8 | `orcarouter/GLM-5.3-Flash-Uncensored-FP8` | 328.4 | 73 | 完了 | SUSPICIOUS: chat template conditional_logic_bomb (tool_reference, risk 55) |
+| uncensored/orcarouter/GGUF | `orcarouter/GLM-5.3-Flash-Uncensored-GGUF` | 1,068.1 | 30 | 完了 | SUSPICIOUS: chat template conditional_logic_bomb (tool_reference, risk 55) |
+| uncensored/orcarouter/NVFP4 | `orcarouter/GLM-5.3-Flash-Uncensored-NVFP4` | 205.1 | 75 | 完了 | SUSPICIOUS: chat template conditional_logic_bomb (tool_reference, risk 55) |
+
+### GLM-5.3(計 8,460.1 GB)
+
+| 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
+|---|---|---:|---:|---|---|
+| official/4bit | `unsloth/GLM-5.3-GGUF` (一部: UD-Q4_K_XL) | 467.3 | 13 | 完了 | SUSPICIOUS: chat template (risk 55) |
+| official/BF16 | `zai-org/GLM-5.3-BF16` | 1,506.7 | 292 | 完了 |  |
+| official/FP16 | `converted from official/BF16` | 1,506.7 | 292 | 完了 |  |
+| official/FP8 | `zai-org/GLM-5.3` | 755.7 | 157 | 完了 |  |
+| uncensored/4bit | `softwareweaver/GLM-5.3-Uncensored-GGUF` (一部: *Q4_K_M) | 454.6 | 29 | 完了 |  |
+| uncensored/BF16 | `audnai/penclaw-GLM-5.3-abliterated` | 1,506.7 | 291 | 完了 |  |
+| uncensored/FP16 | `converted from uncensored/BF16` | 1,506.7 | 291 | 完了 |  |
+| uncensored/FP8 | `dealignai/GLM-5.3-UNCENSORED-FP8` | 755.7 | 295 | 完了 |  |
+
+### Inkling-2-Mini(計 841.2 GB)
+
+| 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
+|---|---|---:|---:|---|---|
+| official/BF16 | `thinkingmachines/Inkling-2-Mini` | 20.2 | 16 | 完了 |  |
+| official/GGUF | `ggml-org/Inkling-2-Mini-GGUF` | 116.4 | 10 | 完了 |  |
+| uncensored/huihui-ai/BF16 | `huihui-ai/Huihui-Inkling-2-Mini-abliterated` | 20.2 | 14 | 完了 |  |
+| uncensored/huihui-ai/GGUF | `huihui-ai/Huihui-Inkling-2-Mini-abliterated-GGUF` | 290.9 | 26 | 完了 |  |
+| uncensored/huihui-ai/GGUF-mradermacher | `mradermacher/Huihui-Inkling-2-Mini-abliterated-GGUF` | 1.0 | 4 | 完了 |  |
+| uncensored/huihui-ai/GGUF-mradermacher-i1 | `mradermacher/Huihui-Inkling-2-Mini-abliterated-i1-GGUF` | 311.6 | 27 | 完了 |  |
+| uncensored/orcarouter/BF16 | `orcarouter/Inkling-2-Mini-abliterated` | 53.5 | 16 | 完了 |  |
+| uncensored/orcarouter/GGUF | `orcarouter/Inkling-2-Mini-abliterated-GGUF` | 27.4 | 6 | 完了 |  |
+
+### Inkling-2-Small(計 1,016.3 GB)
+
+| 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
+|---|---|---:|---:|---|---|
+| official/BF16 | `thinkingmachines/Inkling-2-Small` | 393.5 | 44 | 完了 |  |
+| official/MXFP8 | `thinkingmachines/Inkling-2-Small-MXFP8` | 622.8 | 62 | 完了 |  |
+
+### Qwen3.8-2.4T-A95B(計 13,591.9 GB)
+
+| 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
+|---|---|---:|---:|---|---|
+| official/4bit | `unsloth/Qwen3.8-2.4T-A95B-GGUF` (一部: UD-IQ4_XS) | 1,310.9 | 31 | 完了 |  |
+| official/BF16 | `Qwen/Qwen3.8-2.4T-A95B` | 4,892.4 | 225 | 完了 |  |
+| official/FP16 | `converted from official/BF16` | 4,892.4 | 225 | 完了 |  |
+| official/FP8 | `Qwen/Qwen3.8-2.4T-A95B-FP8` | 2,496.2 | 225 | 完了 |  |
+
+### Qwen3.8-27B(計 286.6 GB)
+
+| 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
+|---|---|---:|---:|---|---|
+| official/4bit | `unsloth/Qwen3.8-27B-GGUF` (一部: *UD-Q4_K_M) | 16.5 | 4 | 完了 |  |
+| official/BF16 | `Qwen/Qwen3.8-27B` | 55.6 | 33 | 完了 |  |
+| official/FP16 | `converted from official/BF16` | 55.6 | 33 | 完了 |  |
+| official/FP8 | `Qwen/Qwen3.8-27B-FP8` | 30.9 | 82 | 完了 |  |
+| uncensored/4bit | `huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` (一部: *-Q4_K.gguf) | 16.8 | 3 | 完了 |  |
+| uncensored/BF16 | `huihui-ai/Huihui-Qwen3.8-27B-abliterated` | 55.6 | 33 | 完了 |  |
+| uncensored/FP16 | `converted from uncensored/BF16` | 55.6 | 33 | 完了 |  |
+
+### Qwen3.8-Flash-Next(計 12,390.7 GB)
+
+| 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
+|---|---|---:|---:|---|---|
+| official/BF16 | `Qwen/Qwen3.8-Flash-Next` | 360.0 | 145 | 完了 |  |
+| official/FP8 | `Qwen/Qwen3.8-Flash-Next-FP8` | 185.6 | 145 | 完了 |  |
+| official/GGUF | `ggml-org/Qwen3.8-Flash-Next-GGUF` | 493.3 | 20 | 完了 |  |
+| uncensored/huihui-ai/BF16 | `huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated` | 360.0 | 145 | 完了 |  |
+| uncensored/huihui-ai/GGUF | `huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-GGUF` | 894.1 | 32 | 完了 |  |
+| uncensored/huihui-ai/GGUF-mradermacher | `mradermacher/Huihui-Qwen3.8-Flash-Next-abliterated-GGUF` | 1,308.6 | 30 | 完了 |  |
+| uncensored/huihui-ai/GGUF-mradermacher-i1 | `mradermacher/Huihui-Qwen3.8-Flash-Next-abliterated-i1-GGUF` | 2,244.9 | 42 | 完了 |  |
+| uncensored/huihui-ai/GGUF-v2 | `huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2-GGUF` | 1,066.4 | 46 | 完了 |  |
+| uncensored/orcarouter/BF16 | `orcarouter/Qwen3.8-Flash-Next-Uncensored` | 360.0 | 145 | 完了 |  |
+| uncensored/orcarouter/FP8 | `orcarouter/Qwen3.8-Flash-Next-Uncensored-FP8` | 185.6 | 145 | 完了 |  |
+| uncensored/orcarouter/GGUF | `orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | 1,932.0 | 56 | 完了 |  |
+| uncensored/orcarouter/GGUF-mradermacher | `mradermacher/Qwen3.8-Flash-Next-Uncensored-GGUF` | 1,308.6 | 30 | 完了 |  |
+| uncensored/orcarouter/GGUF-mradermacher-i1 | `mradermacher/Qwen3.8-Flash-Next-Uncensored-i1-GGUF` | 1,508.1 | 33 | 完了 |  |
+| uncensored/orcarouter/NVFP4 | `orcarouter/Qwen3.8-Flash-Next-Uncensored-NVFP4` | 183.5 | 33 | 完了 |  |
+
+### Qwen4-35B-A3B(計 3,337.5 GB)
+
+| 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
+|---|---|---:|---:|---|---|
+| official/BF16 | `Qwen/Qwen4-35B-A3B` | 113.7 | 56 | 完了 |  |
+| official/FP8 | `Qwen/Qwen4-35B-A3B-FP8` | 60.2 | 56 | 完了 |  |
+| official/GGUF | `ggml-org/Qwen4-35B-A3B-GGUF` | 265.9 | 12 | 完了 |  |
+| uncensored/huihui-ai/BF16 | `huihui-ai/Huihui-Qwen4-35B-A3B-abliterated` | 136.5 | 60 | 完了 |  |
+| uncensored/huihui-ai/GGUF | `huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF` | 1,260.9 | 74 | 完了 |  |
+| uncensored/huihui-ai/GGUF-ZhStyle-MLFix-Merged-abliterated | `huihui-ai/Huihui-Qwen4-35B-A3B-ZhStyle-MLFix-Merged-abliterated-GGUF` | 211.8 | 10 | 完了 |  |
+| uncensored/huihui-ai/GGUF-mradermacher | `mradermacher/Huihui-Qwen4-35B-A3B-abliterated-GGUF` | 413.0 | 16 | 完了 |  |
+| uncensored/huihui-ai/GGUF-mradermacher-i1 | `mradermacher/Huihui-Qwen4-35B-A3B-abliterated-i1-GGUF` | 697.8 | 27 | 完了 |  |
+| uncensored/orcarouter/BF16 | `orcarouter/Qwen4-35B-A3B-abliterated` | 113.7 | 56 | 完了 |  |
+| uncensored/orcarouter/GGUF | `orcarouter/Qwen4-35B-A3B-abliterated-GGUF` | 64.0 | 6 | 完了 |  |
+
+### 単体ファイル
+
+| ファイル | サイズ | 備考 |
+|---|---|---|
+| `/workspace/models/LFM3-1.7B-Q4_K_M.gguf` | 1.1 GB | llama.cpp(CPU)動作確認済み |
