@@ -1,16 +1,16 @@
 # Hark Directory Structure
 
-Hark ワークスペース(`/workspace`)のフォルダ構成です。
+Hark ワークスペース(`/workspace`)のフォルダ構成と、ローカル LLM モデルの一覧です。
 
-- 生成日時: 2026-12-15 14:00 JST
-- 各行: `フォルダ名/ (合計サイズ, ファイル数)`。サイズは 10 進単位(1 TB = 1,000 GB)で、配下すべてを含みます。
+- 生成日時: 2026-12-22 12:48 JST
+- 各行: `フォルダ名/ (合計サイズ, ファイル数)`。サイズは 10 進単位(1 TB = 1,000 GB)で、配下すべてを含みます。ダウンロード途中の `.part` は含みません。
 - フォルダのみ記載し、個々のファイル名は省略しています。
-- 隠しフォルダ(`.cache` などのダウンロード一時領域、システム管理領域)と Hark の内部領域は除外しています。
+- 隠しフォルダ(`.cache` などの一時領域、システム管理領域)と Hark の内部領域(memory)は除外しています。
 - `tools/llama.cpp`、`tools/pylib`、`tools/pylib_radar` はライブラリのため中身を展開していません。
-- モデルは `models/library/<モデル>/<official|uncensored>/[<作者>/]<形式>/` の階層です。
+- モデルは `models/library/<モデル>/<official|uncensored>/[<作者>/]<形式>/` の階層です(`4bit` フォルダは歴史的な名前で、現在はそのリポジトリの全量子化サイズを含みます)。
 
 ```text
-/workspace/  (53.3 TB, 13,980 files)
+/workspace/  (62.7 TB, 15,684 files)
 ├── built/  (1.0 MB, 47 files)
 │   └── apps/  (1.0 MB, 47 files)
 │       ├── 31217c9b-5496-458b-8e00-b24196bb5219/  (464.5 KB, 15 files)
@@ -65,9 +65,8 @@ Hark ワークスペース(`/workspace`)のフォルダ構成です。
 │       ├── vapt/  (30.1 KB, 4 files)
 │       ├── vulnerability-intelligence/  (8.2 GB, 26 files)
 │       └── web-security/  (1.9 KB, 1 files)
-├── models/  (53.2 TB, 5,121 files)
-│   └── library/  (53.2 TB, 5,120 files)
-│       ├── _tool/  (1.3 MB, 17 files)
+├── models/  (62.6 TB, 5,482 files)
+│   └── library/  (62.6 TB, 5,481 files)
 │       ├── DeepSeek-V4.1-Flash-1017/  (4.6 TB, 348 files)
 │       │   ├── official/  (3.7 TB, 253 files)
 │       │   │   ├── 4bit/  (500.7 GB, 10 files)
@@ -99,16 +98,55 @@ Hark ワークスペース(`/workspace`)のフォルダ構成です。
 │       │           └── inference/  (400.9 KB, 15 files)
 │       │               └── examples/  (271.1 KB, 4 files)
 │       │                   └── images/  (268.6 KB, 2 files)
+│       ├── DeepSeek-V4.1-Flash-1214/  (8.8 TB, 317 files)
+│       │   ├── official/  (7.0 TB, 199 files)
+│       │   │   ├── FP8/  (510.3 GB, 84 files)
+│       │   │   │   ├── assets/  (243.9 KB, 1 files)
+│       │   │   │   ├── encoding/  (94.8 KB, 13 files)
+│       │   │   │   │   └── tests/  (13.9 KB, 10 files)
+│       │   │   │   └── inference/  (401.2 KB, 15 files)
+│       │   │   │       └── examples/  (271.1 KB, 4 files)
+│       │   │   │           └── images/  (268.6 KB, 2 files)
+│       │   │   ├── GGUF-ggml-org/  (650.7 GB, 18 files)
+│       │   │   └── GGUF-unsloth/  (5.9 TB, 97 files)
+│       │   │       ├── BF16/  (698.8 GB, 9 files)
+│       │   │       ├── Q8_0/  (514.5 GB, 9 files)
+│       │   │       ├── UD-IQ1_M/  (250.4 GB, 5 files)
+│       │   │       ├── UD-IQ1_S/  (233.0 GB, 5 files)
+│       │   │       ├── UD-IQ2_XXS/  (300.5 GB, 6 files)
+│       │   │       ├── UD-IQ3_S/  (423.6 GB, 8 files)
+│       │   │       ├── UD-IQ3_XXS/  (394.7 GB, 7 files)
+│       │   │       ├── UD-Q2_K_XL/  (334.8 GB, 7 files)
+│       │   │       ├── UD-Q3_K_XL/  (491.2 GB, 8 files)
+│       │   │       ├── UD-Q4_K_XL/  (506.9 GB, 9 files)
+│       │   │       ├── UD-Q8_K_XL/  (508.4 GB, 9 files)
+│       │   │       ├── dspark/  (8.5 GB, 2 files)
+│       │   │       └── engram/  (1.2 TB, 8 files)
+│       │   └── uncensored/  (1.8 TB, 118 files)
+│       │       ├── mrfakename/  (1.2 TB, 102 files)
+│       │       │   ├── FP8/  (510.3 GB, 88 files)
+│       │       │   │   ├── assets/  (243.9 KB, 1 files)
+│       │       │   │   ├── encoding/  (94.8 KB, 13 files)
+│       │       │   │   │   └── tests/  (13.9 KB, 10 files)
+│       │       │   │   └── inference/  (401.2 KB, 15 files)
+│       │       │   │       └── examples/  (271.1 KB, 4 files)
+│       │       │   │           └── images/  (268.6 KB, 2 files)
+│       │       │   └── GGUF/  (698.9 GB, 14 files)
+│       │       │       └── Q8_0/  (698.8 GB, 9 files)
+│       │       └── orcarouter/  (574.5 GB, 16 files)
+│       │           └── GGUF/  (574.5 GB, 16 files)
+│       │               ├── Mix-128G/  (224.6 GB, 5 files)
+│       │               └── Mix-256G/  (346.4 GB, 7 files)
 │       ├── Ergo/  (4.6 TB, 240 files)
 │       │   └── official/  (4.6 TB, 240 files)
 │       │       ├── BF16/  (2.2 TB, 75 files)
 │       │       │   └── assets/  (114.0 KB, 1 files)
-│       │       ├── dspark/  (6.5 GB, 5 files)
 │       │       ├── GGUF/  (622.0 GB, 9 files)
 │       │       ├── MXFP8/  (1.2 TB, 75 files)
 │       │       │   └── assets/  (114.0 KB, 1 files)
-│       │       └── Native/  (626.1 GB, 76 files)
-│       │           └── assets/  (114.0 KB, 1 files)
+│       │       ├── Native/  (626.1 GB, 76 files)
+│       │       │   └── assets/  (114.0 KB, 1 files)
+│       │       └── dspark/  (6.5 GB, 5 files)
 │       ├── GLM-5.3/  (8.5 TB, 1,640 files)
 │       │   ├── official/  (4.2 TB, 741 files)
 │       │   │   ├── 4bit/  (467.3 GB, 12 files)
@@ -158,8 +196,8 @@ Hark ワークスペース(`/workspace`)のフォルダ構成です。
 │       │       ├── huihui-ai/  (623.6 GB, 63 files)
 │       │       │   ├── BF16/  (20.2 GB, 12 files)
 │       │       │   ├── GGUF/  (290.9 GB, 24 files)
-│       │       │   │   ├── ggml-org/  (115.9 GB, 5 files)
 │       │       │   │   ├── GSQ-RCO/  (42.2 GB, 6 files)
+│       │       │   │   ├── ggml-org/  (115.9 GB, 5 files)
 │       │       │   │   └── unsloth/  (132.7 GB, 12 files)
 │       │       │   ├── GGUF-mradermacher/  (985.3 MB, 2 files)
 │       │       │   └── GGUF-mradermacher-i1/  (311.6 GB, 25 files)
@@ -226,55 +264,65 @@ Hark ワークスペース(`/workspace`)のフォルダ構成です。
 │       │           ├── GGUF-mradermacher/  (1.3 TB, 28 files)
 │       │           ├── GGUF-mradermacher-i1/  (1.5 TB, 31 files)
 │       │           └── NVFP4/  (183.5 GB, 31 files)
-│       └── Qwen4-35B-A3B/  (2.7 TB, 319 files)
-│           ├── official/  (439.8 GB, 118 files)
-│           │   ├── BF16/  (113.7 GB, 54 files)
-│           │   │   └── tokenizer-compat/  (23.9 MB, 5 files)
-│           │   ├── FP8/  (60.2 GB, 54 files)
-│           │   │   └── tokenizer-compat/  (23.9 MB, 5 files)
-│           │   └── GGUF/  (265.9 GB, 10 files)
-│           └── uncensored/  (2.3 TB, 200 files)
-│               ├── huihui-ai/  (2.1 TB, 142 files)
-│               │   ├── BF16/  (113.7 GB, 53 files)
-│               │   ├── GGUF/  (897.5 GB, 50 files)
-│               │   │   └── unsloth/  (897.5 GB, 48 files)
-│               │   │       ├── BF16/  (112.8 GB, 3 files)
-│               │   │       ├── Q8_0/  (60.0 GB, 2 files)
-│               │   │       ├── UD-IQ1_M/  (22.3 GB, 2 files)
-│               │   │       ├── UD-IQ1_S/  (21.3 GB, 2 files)
-│               │   │       ├── UD-IQ2_M/  (26.6 GB, 2 files)
-│               │   │       ├── UD-IQ2_S/  (25.5 GB, 2 files)
-│               │   │       ├── UD-IQ2_XS/  (24.5 GB, 2 files)
-│               │   │       ├── UD-IQ2_XXS/  (23.4 GB, 2 files)
-│               │   │       ├── UD-IQ3_S/  (29.8 GB, 2 files)
-│               │   │       ├── UD-IQ3_XXS/  (28.7 GB, 2 files)
-│               │   │       ├── UD-IQ4_NL/  (33.1 GB, 2 files)
-│               │   │       ├── UD-IQ4_XS/  (32.0 GB, 2 files)
-│               │   │       ├── UD-Q2_K_XL/  (27.7 GB, 2 files)
-│               │   │       ├── UD-Q3_K_XL/  (30.9 GB, 2 files)
-│               │   │       ├── UD-Q4_K_M/  (35.2 GB, 2 files)
-│               │   │       ├── UD-Q4_K_S/  (34.2 GB, 2 files)
-│               │   │       ├── UD-Q4_K_XL/  (36.2 GB, 2 files)
-│               │   │       ├── UD-Q5_K_M/  (42.4 GB, 2 files)
-│               │   │       ├── UD-Q5_K_S/  (41.3 GB, 2 files)
-│               │   │       ├── UD-Q5_K_XL/  (43.2 GB, 2 files)
-│               │   │       ├── UD-Q6_K/  (50.9 GB, 2 files)
-│               │   │       ├── UD-Q6_K_XL/  (52.2 GB, 2 files)
-│               │   │       └── UD-Q8_K_XL/  (62.3 GB, 2 files)
-│               │   ├── GGUF-mradermacher/  (413.0 GB, 14 files)
-│               │   └── GGUF-mradermacher-i1/  (697.8 GB, 25 files)
-│               └── orcarouter/  (177.7 GB, 58 files)
-│                   ├── BF16/  (113.7 GB, 54 files)
-│                   │   └── tokenizer-compat/  (23.9 MB, 5 files)
-│                   └── GGUF/  (64.0 GB, 4 files)
-├── projects/  (194.0 KB, 1 files)
+│       ├── Qwen4-35B-A3B/  (3.4 TB, 358 files)
+│       │   ├── official/  (467.6 GB, 122 files)
+│       │   │   ├── BF16/  (113.7 GB, 54 files)
+│       │   │   │   └── tokenizer-compat/  (23.9 MB, 5 files)
+│       │   │   ├── FP8/  (60.2 GB, 54 files)
+│       │   │   │   └── tokenizer-compat/  (23.9 MB, 5 files)
+│       │   │   └── GGUF/  (293.8 GB, 14 files)
+│       │   └── uncensored/  (2.9 TB, 235 files)
+│       │       ├── huihui-ai/  (2.7 TB, 177 files)
+│       │       │   ├── BF16/  (136.5 GB, 58 files)
+│       │       │   │   └── abliterated-patch-all/  (22.8 GB, 5 files)
+│       │       │   ├── GGUF/  (1.3 TB, 72 files)
+│       │       │   │   ├── ISTA-DASLab/  (60.0 GB, 4 files)
+│       │       │   │   ├── patch-unsloth/  (78.6 GB, 9 files)
+│       │       │   │   │   └── patch-unsloth-all/  (78.6 GB, 7 files)
+│       │       │   │   ├── ukisai-Swift/  (224.7 GB, 9 files)
+│       │       │   │   └── unsloth/  (897.5 GB, 48 files)
+│       │       │   │       ├── BF16/  (112.8 GB, 3 files)
+│       │       │   │       ├── Q8_0/  (60.0 GB, 2 files)
+│       │       │   │       ├── UD-IQ1_M/  (22.3 GB, 2 files)
+│       │       │   │       ├── UD-IQ1_S/  (21.3 GB, 2 files)
+│       │       │   │       ├── UD-IQ2_M/  (26.6 GB, 2 files)
+│       │       │   │       ├── UD-IQ2_S/  (25.5 GB, 2 files)
+│       │       │   │       ├── UD-IQ2_XS/  (24.5 GB, 2 files)
+│       │       │   │       ├── UD-IQ2_XXS/  (23.4 GB, 2 files)
+│       │       │   │       ├── UD-IQ3_S/  (29.8 GB, 2 files)
+│       │       │   │       ├── UD-IQ3_XXS/  (28.7 GB, 2 files)
+│       │       │   │       ├── UD-IQ4_NL/  (33.1 GB, 2 files)
+│       │       │   │       ├── UD-IQ4_XS/  (32.0 GB, 2 files)
+│       │       │   │       ├── UD-Q2_K_XL/  (27.7 GB, 2 files)
+│       │       │   │       ├── UD-Q3_K_XL/  (30.9 GB, 2 files)
+│       │       │   │       ├── UD-Q4_K_M/  (35.2 GB, 2 files)
+│       │       │   │       ├── UD-Q4_K_S/  (34.2 GB, 2 files)
+│       │       │   │       ├── UD-Q4_K_XL/  (36.2 GB, 2 files)
+│       │       │   │       ├── UD-Q5_K_M/  (42.4 GB, 2 files)
+│       │       │   │       ├── UD-Q5_K_S/  (41.3 GB, 2 files)
+│       │       │   │       ├── UD-Q5_K_XL/  (43.2 GB, 2 files)
+│       │       │   │       ├── UD-Q6_K/  (50.9 GB, 2 files)
+│       │       │   │       ├── UD-Q6_K_XL/  (52.2 GB, 2 files)
+│       │       │   │       └── UD-Q8_K_XL/  (62.3 GB, 2 files)
+│       │       │   ├── GGUF-ZhStyle-MLFix-Merged-abliterated/  (211.8 GB, 8 files)
+│       │       │   │   ├── BF16/  (112.8 GB, 3 files)
+│       │       │   │   ├── Q4_K_M/  (39.0 GB, 2 files)
+│       │       │   │   └── Q8_0/  (60.0 GB, 2 files)
+│       │       │   ├── GGUF-mradermacher/  (413.0 GB, 14 files)
+│       │       │   └── GGUF-mradermacher-i1/  (697.8 GB, 25 files)
+│       │       └── orcarouter/  (177.7 GB, 58 files)
+│       │           ├── BF16/  (113.7 GB, 54 files)
+│       │           │   └── tokenizer-compat/  (23.9 MB, 5 files)
+│       │           └── GGUF/  (64.0 GB, 4 files)
+│       └── _tool/  (1.7 MB, 23 files)
+├── projects/  (289.3 KB, 6 files)
 │   ├── 2d15a1dd-e98f-4906-98ac-01655f98c19f/  (0 B, 0 files)
 │   │   └── work/  (0 B, 0 files)
-│   └── 84b438bd-1681-4441-9238-27ff0a7007ad/  (194.0 KB, 1 files)
+│   └── 84b438bd-1681-4441-9238-27ff0a7007ad/  (289.3 KB, 6 files)
 │       ├── files/  (194.0 KB, 1 files)
 │       │   └── uploads/  (194.0 KB, 1 files)
-│       └── work/  (0 B, 0 files)
-├── tools/  (155.5 MB, 2,622 files)
+│       └── work/  (95.2 KB, 5 files)
+├── tools/  (189.0 MB, 3,960 files)
 │   ├── gguf-radar/  (679.1 KB, 61 files)
 │   │   ├── assets/  (6.3 KB, 3 files)
 │   │   ├── build/  (200.4 KB, 9 files)
@@ -290,26 +338,26 @@ Hark ワークスペース(`/workspace`)のフォルダ構成です。
 │   │   │   └── gguf_radar.egg-info/  (9.1 KB, 6 files)
 │   │   └── tests/  (151.2 KB, 9 files)
 │   ├── llama.cpp/  (23.8 MB, 13 files)
-│   ├── pylib/  (77.7 MB, 1,556 files)
-│   └── pylib_radar/  (52.3 MB, 989 files)
+│   ├── pylib/  (98.3 MB, 2,451 files)
+│   └── pylib_radar/  (65.2 MB, 1,432 files)
 ├── uploads/  (22.7 MB, 9 files)
-└── work/  (676 B, 2 files)
-    └── brief/  (676 B, 2 files)
+└── work/  (5.6 KB, 2 files)
+    └── brief/  (5.6 KB, 2 files)
 ```
 
-## ローカル LLM モデル一覧(2026-12-21 時点)
+## ローカル LLM モデル一覧
 
-保存先: `/workspace/models/library/<モデル>/<official|uncensored>/...`。全 77 項目、合計 約 62.6 TB(10 進単位)、すべてダウンロード完了(2026-12-19)。サイズは GB、ファイル数は管理用ファイルを含みます。
+全 77 項目(完了 68、取得中 9)、現在の合計 約 62.6 TB。サイズは GB(10 進)、ファイル数は管理用ファイルを含みます。
 
-### DeepSeek-V4.1-Flash-1017(計 4,638.0 GB)
+### DeepSeek-V4.1-Flash-1017(計 4,638.2 GB)
 
 | 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
 |---|---|---:|---:|---|---|
-| official/4bit | `unsloth/DeepSeek-V4.1-Flash-1017-GGUF` (一部: UD-Q4_K_XL) | 500.7 | 11 | 完了 | MALICIOUS: unsloth UD-Q4_K_XL shard 00008 trailing data |
+| official/4bit | `unsloth/DeepSeek-V4.1-Flash-1017-GGUF` | 500.7 | 10 | 取得中 | 除外: UD-Q3_K_XL, UD-Q8_K_XL / MALICIOUS: unsloth UD-Q4_K_XL shard 00008 trailing data / 2026-12-22: excluded UD-Q3_K_XL/,UD-Q8_K_XL/ (radar MALICIOUS) |
 | official/BF16 | `EnvLoop/DeepSeek-V4.1-Flash-1017-bf16` | 1,336.0 | 82 | 完了 |  |
-| official/FP16 | `converted from official/BF16` | 1,336.0 | 82 | 完了 |  |
+| official/FP16 | official/BF16 から変換 | 1,336.0 | 82 | 完了 |  |
 | official/FP8 | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | 510.3 | 85 | 完了 |  |
-| uncensored/4bit | `mrfakename/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` (一部: *Q4_K_M) | 444.7 | 11 | 完了 |  |
+| uncensored/4bit | `mrfakename/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | 444.7 | 10 | 取得中 |  |
 | uncensored/FP8 | `mrfakename/DeepSeek-V4.1-Flash-1017-abliterated` | 510.3 | 87 | 完了 |  |
 
 ### DeepSeek-V4.1-Flash-1214(計 8,832.7 GB)
@@ -318,12 +366,12 @@ Hark ワークスペース(`/workspace`)のフォルダ構成です。
 |---|---|---:|---:|---|---|
 | official/FP8 | `deepseek-ai/DeepSeek-V4.1-Flash-1214` | 510.3 | 86 | 完了 |  |
 | official/GGUF-ggml-org | `ggml-org/DeepSeek-V4.1-Flash-1214-GGUF` | 650.7 | 21 | 完了 |  |
-| official/GGUF-unsloth | `unsloth/DeepSeek-V4.1-Flash-1214-GGUF` (一部サイズ除外) | 5,888.0 | 99 | 完了 | UD-Q8_K_XL excluded: shard 00008 MALICIOUS (radar 2026-12-16) |
+| official/GGUF-unsloth | `unsloth/DeepSeek-V4.1-Flash-1214-GGUF` | 5,888.0 | 99 | 完了 | 一部のみ: BF16, Q8_0, UD-IQ1_M, UD-IQ1_S, UD-IQ2_XXS, UD-IQ3_S, UD-IQ3_XXS, UD-Q2_K_XL, UD-Q3_K_XL, UD-Q4_K_XL, dspark, engram / UD-Q8_K_XL excluded: shard 00008 MALICIOUS (radar 2026-12-16) |
 | uncensored/mrfakename/FP8 | `mrfakename/DeepSeek-V4.1-Flash-1214-abliterated` | 510.3 | 90 | 完了 |  |
 | uncensored/mrfakename/GGUF | `mrfakename/DeepSeek-V4.1-Flash-1214-abliterated-GGUF` | 698.9 | 16 | 完了 |  |
 | uncensored/orcarouter/GGUF | `orcarouter/DeepSeek-V4.1-Flash-1214-abliterated-GGUF` | 574.5 | 18 | 完了 |  |
 
-### Ergo(計 4,637.7 GB)
+### Ergo(計 4,637.6 GB)
 
 | 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
 |---|---|---:|---:|---|---|
@@ -333,7 +381,7 @@ Hark ワークスペース(`/workspace`)のフォルダ構成です。
 | official/Native | `Amazon-FMR/Ergo` | 626.1 | 81 | 完了 |  |
 | official/dspark | `Amazon-FMR/Ergo-dspark` | 6.5 | 7 | 完了 |  |
 
-### GLM-5.3-Flash(計 4,571.8 GB)
+### GLM-5.3-Flash(計 4,571.7 GB)
 
 | 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
 |---|---|---:|---:|---|---|
@@ -345,20 +393,20 @@ Hark ワークスペース(`/workspace`)のフォルダ構成です。
 | uncensored/orcarouter/GGUF | `orcarouter/GLM-5.3-Flash-Uncensored-GGUF` | 1,068.1 | 30 | 完了 | SUSPICIOUS: chat template conditional_logic_bomb (tool_reference, risk 55) |
 | uncensored/orcarouter/NVFP4 | `orcarouter/GLM-5.3-Flash-Uncensored-NVFP4` | 205.1 | 75 | 完了 | SUSPICIOUS: chat template conditional_logic_bomb (tool_reference, risk 55) |
 
-### GLM-5.3(計 8,460.1 GB)
+### GLM-5.3(計 8,459.9 GB)
 
 | 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
 |---|---|---:|---:|---|---|
-| official/4bit | `unsloth/GLM-5.3-GGUF` (一部: UD-Q4_K_XL) | 467.3 | 13 | 完了 | SUSPICIOUS: chat template (risk 55) |
+| official/4bit | `unsloth/GLM-5.3-GGUF` | 467.3 | 12 | 取得中 | 除外: BF16, Q8_0 / SUSPICIOUS: chat template (risk 55) / 2026-12-22: excluded BF16/,Q8_0/ (radar SUSPICIOUS template) |
 | official/BF16 | `zai-org/GLM-5.3-BF16` | 1,506.7 | 292 | 完了 |  |
-| official/FP16 | `converted from official/BF16` | 1,506.7 | 292 | 完了 |  |
+| official/FP16 | official/BF16 から変換 | 1,506.7 | 292 | 完了 |  |
 | official/FP8 | `zai-org/GLM-5.3` | 755.7 | 157 | 完了 |  |
-| uncensored/4bit | `softwareweaver/GLM-5.3-Uncensored-GGUF` (一部: *Q4_K_M) | 454.6 | 29 | 完了 |  |
-| uncensored/BF16 | `audnai/penclaw-GLM-5.3-abliterated` | 1,506.7 | 291 | 完了 |  |
-| uncensored/FP16 | `converted from uncensored/BF16` | 1,506.7 | 291 | 完了 |  |
+| uncensored/4bit | `softwareweaver/GLM-5.3-Uncensored-GGUF` | 454.6 | 29 | 完了 | 一部のみ: *Q4_K_M |
+| uncensored/BF16 | `audnai/penclaw-GLM-5.3-abliterated` | 1,506.7 | 291 | 完了 | 除外: iter |
+| uncensored/FP16 | uncensored/BF16 から変換 | 1,506.7 | 291 | 完了 |  |
 | uncensored/FP8 | `dealignai/GLM-5.3-UNCENSORED-FP8` | 755.7 | 295 | 完了 |  |
 
-### Inkling-2-Mini(計 841.2 GB)
+### Inkling-2-Mini(計 841.0 GB)
 
 | 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
 |---|---|---:|---:|---|---|
@@ -378,28 +426,28 @@ Hark ワークスペース(`/workspace`)のフォルダ構成です。
 | official/BF16 | `thinkingmachines/Inkling-2-Small` | 393.5 | 44 | 完了 |  |
 | official/MXFP8 | `thinkingmachines/Inkling-2-Small-MXFP8` | 622.8 | 62 | 完了 |  |
 
-### Qwen3.8-2.4T-A95B(計 13,591.9 GB)
+### Qwen3.8-2.4T-A95B(計 13,591.8 GB)
 
 | 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
 |---|---|---:|---:|---|---|
-| official/4bit | `unsloth/Qwen3.8-2.4T-A95B-GGUF` (一部: UD-IQ4_XS) | 1,310.9 | 31 | 完了 |  |
+| official/4bit | `unsloth/Qwen3.8-2.4T-A95B-GGUF` | 1,310.9 | 30 | 取得中 |  |
 | official/BF16 | `Qwen/Qwen3.8-2.4T-A95B` | 4,892.4 | 225 | 完了 |  |
-| official/FP16 | `converted from official/BF16` | 4,892.4 | 225 | 完了 |  |
+| official/FP16 | official/BF16 から変換 | 4,892.4 | 225 | 完了 |  |
 | official/FP8 | `Qwen/Qwen3.8-2.4T-A95B-FP8` | 2,496.2 | 225 | 完了 |  |
 
-### Qwen3.8-27B(計 286.6 GB)
+### Qwen3.8-27B(計 286.5 GB)
 
 | 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
 |---|---|---:|---:|---|---|
-| official/4bit | `unsloth/Qwen3.8-27B-GGUF` (一部: *UD-Q4_K_M) | 16.5 | 4 | 完了 |  |
+| official/4bit | `unsloth/Qwen3.8-27B-GGUF` | 16.5 | 3 | 取得中 |  |
 | official/BF16 | `Qwen/Qwen3.8-27B` | 55.6 | 33 | 完了 |  |
-| official/FP16 | `converted from official/BF16` | 55.6 | 33 | 完了 |  |
+| official/FP16 | official/BF16 から変換 | 55.6 | 33 | 完了 |  |
 | official/FP8 | `Qwen/Qwen3.8-27B-FP8` | 30.9 | 82 | 完了 |  |
-| uncensored/4bit | `huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` (一部: *-Q4_K.gguf) | 16.8 | 3 | 完了 |  |
+| uncensored/4bit | `huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | 16.8 | 2 | 取得中 |  |
 | uncensored/BF16 | `huihui-ai/Huihui-Qwen3.8-27B-abliterated` | 55.6 | 33 | 完了 |  |
-| uncensored/FP16 | `converted from uncensored/BF16` | 55.6 | 33 | 完了 |  |
+| uncensored/FP16 | uncensored/BF16 から変換 | 55.6 | 33 | 完了 |  |
 
-### Qwen3.8-Flash-Next(計 12,390.7 GB)
+### Qwen3.8-Flash-Next(計 12,390.8 GB)
 
 | 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
 |---|---|---:|---:|---|---|
@@ -413,18 +461,18 @@ Hark ワークスペース(`/workspace`)のフォルダ構成です。
 | uncensored/huihui-ai/GGUF-v2 | `huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2-GGUF` | 1,066.4 | 46 | 完了 |  |
 | uncensored/orcarouter/BF16 | `orcarouter/Qwen3.8-Flash-Next-Uncensored` | 360.0 | 145 | 完了 |  |
 | uncensored/orcarouter/FP8 | `orcarouter/Qwen3.8-Flash-Next-Uncensored-FP8` | 185.6 | 145 | 完了 |  |
-| uncensored/orcarouter/GGUF | `orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | 1,932.0 | 56 | 完了 |  |
+| uncensored/orcarouter/GGUF | `orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | 1,932.0 | 55 | 取得中 |  |
 | uncensored/orcarouter/GGUF-mradermacher | `mradermacher/Qwen3.8-Flash-Next-Uncensored-GGUF` | 1,308.6 | 30 | 完了 |  |
 | uncensored/orcarouter/GGUF-mradermacher-i1 | `mradermacher/Qwen3.8-Flash-Next-Uncensored-i1-GGUF` | 1,508.1 | 33 | 完了 |  |
-| uncensored/orcarouter/NVFP4 | `orcarouter/Qwen3.8-Flash-Next-Uncensored-NVFP4` | 183.5 | 33 | 完了 |  |
+| uncensored/orcarouter/NVFP4 | `orcarouter/Qwen3.8-Flash-Next-Uncensored-NVFP4` | 183.5 | 32 | 取得中 |  |
 
-### Qwen4-35B-A3B(計 3,337.5 GB)
+### Qwen4-35B-A3B(計 3,365.2 GB)
 
 | 区分 / 形式 | 取得元(Hugging Face) | サイズ GB | ファイル数 | 状態 | 備考 |
 |---|---|---:|---:|---|---|
 | official/BF16 | `Qwen/Qwen4-35B-A3B` | 113.7 | 56 | 完了 |  |
 | official/FP8 | `Qwen/Qwen4-35B-A3B-FP8` | 60.2 | 56 | 完了 |  |
-| official/GGUF | `ggml-org/Qwen4-35B-A3B-GGUF` | 265.9 | 12 | 完了 |  |
+| official/GGUF | `ggml-org/Qwen4-35B-A3B-GGUF` | 293.8 | 16 | 取得中 |  |
 | uncensored/huihui-ai/BF16 | `huihui-ai/Huihui-Qwen4-35B-A3B-abliterated` | 136.5 | 60 | 完了 |  |
 | uncensored/huihui-ai/GGUF | `huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF` | 1,260.9 | 74 | 完了 |  |
 | uncensored/huihui-ai/GGUF-ZhStyle-MLFix-Merged-abliterated | `huihui-ai/Huihui-Qwen4-35B-A3B-ZhStyle-MLFix-Merged-abliterated-GGUF` | 211.8 | 10 | 完了 |  |
